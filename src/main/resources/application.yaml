@@ -5,7 +5,7 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/isp_equipment_manager
     username: postgres
-    password: Alan09112001@
+    password: password
 
   jpa:
     hibernate:
