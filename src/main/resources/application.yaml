@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: isp-equipment-manager
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/isp_equipment_manager
+    username: postgres
+    password: Alan09112001@
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+    show-sql: true
+
+    properties:
+      hibernate:
+        format_sql: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
