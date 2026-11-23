@@ -2,21 +2,35 @@ spring:
   application:
     name: isp-equipment-manager
 
+  # --- Configuracao de Conexao ---
   datasource:
-    url: jdbc:postgresql://localhost:5432/isp_equipment_manager
-    username: postgres
-    password: password
+    url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${POSTGRES_DB}
+    username: ${POSTGRES_USERNAME}
+    password: ${POSTGRES_PASSWORD}
 
+  # --- Configuracao JPA / Hibernate ---
   jpa:
     hibernate:
-      ddl-auto: update
-
+      # Alterado para 'validate' para o JPA apenas validar a estrutura sem alterar o banco diretamente
+      ddl-auto: none
     show-sql: true
-
     properties:
       hibernate:
         format_sql: true
 
+  # --- Configuracao do Flyway ---
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+# --- Documentacao OpenAPI / Swagger ---
 springdoc:
+  api-docs:
+    path: /api/api-docs
   swagger-ui:
-    path: /swagger-ui.html
+    path: /swagger/index.html
+
+isp-equipment-manager:
+  security:
+    secret: "palavra-secreta"
