@@ -13,6 +13,9 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 @Service
 @RequiredArgsConstructor
 public class EquipmentService {
@@ -101,6 +104,14 @@ public class EquipmentService {
                         );
 
         return EquipmentResponseDTO.fromEntity(equipment);
+    }
+
+    public Map<String, Long> getEquipmentCountByStatus(){
+        Map<String, Long> counts = new LinkedHashMap<>();
+        for(EquipmentStatus status : EquipmentStatus.values()){
+            counts.put(status.name(), equipmentRepository.countByStatus(status));
+        }
+        return counts;
     }
 
     public EquipmentResponseDTO updateEquipment(

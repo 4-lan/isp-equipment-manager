@@ -14,6 +14,8 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.util.Map;
+
 @Controller
 @RequestMapping("/web/equipments")
 @RequiredArgsConstructor
@@ -29,10 +31,14 @@ public class EquipmentViewController {
             Model model
     ) {
         Page<EquipmentResponseDTO> equipmentsPage = equipmentService.getAllEquipments(page, size, status);
+        Map<String, Long> statusCounts = equipmentService.getEquipmentCountByStatus();
+        long totalEquipments = statusCounts.values().stream().mapToLong(Long::longValue).sum();
 
         model.addAttribute("equipmentsPage", equipmentsPage);
         model.addAttribute("currentStatus", status);
         model.addAttribute("statuses", EquipmentStatus.values());
+        model.addAttribute("statusCounts", statusCounts);
+        model.addAttribute("totalEquipments", totalEquipments);
         return "equipments/list";
     }
 

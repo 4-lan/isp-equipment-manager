@@ -18,4 +18,6 @@ public interface EquipmentRepository extends JpaRepository<Equipment, Long> {
             EquipmentStatus status,
             Pageable pageable
     );
+
+    long countByStatus(EquipmentStatus status);
 }

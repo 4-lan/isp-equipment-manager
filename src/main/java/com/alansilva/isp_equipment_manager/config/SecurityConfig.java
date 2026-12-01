@@ -31,12 +31,16 @@ public class SecurityConfig {
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers(HttpMethod.POST, "/isp-equipment-manager/auth/register").permitAll()
                         .requestMatchers(HttpMethod.POST, "/isp-equipment-manager/auth/login").permitAll()
+                        .requestMatchers("/web/equipments", "/web/equipments/**").permitAll()
                         .requestMatchers(HttpMethod.GET,
                                 "/api/api-docs/**",
                                 "/v3/api-docs/**",
                                 "/swagger/**",
                                 "/swagger-ui/**",
-                                "/swagger-ui.html"
+                                "/swagger-ui.html",
+                                "/web/login",
+                                "/web/register",
+                                "/images/**"
                         ).permitAll()
                         .anyRequest().authenticated()
                 )
